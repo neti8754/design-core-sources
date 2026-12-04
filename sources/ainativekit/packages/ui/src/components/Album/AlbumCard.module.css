@@ -1,0 +1,227 @@
+/* AlbumCard - Button Container */
+.albumCard {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border: none;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+.albumCard:focus-visible {
+  outline: 2px solid var(--color-background-info-solid);
+  outline-offset: 2px;
+  border-radius: var(--radius-2xl);
+}
+
+.albumCard:hover .imageContainer {
+  opacity: 0.9;
+}
+
+.albumCard:active .imageContainer {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.albumCard .imageContainer {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Loading State */
+.loadingCard {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Error and Empty States */
+.errorCard,
+.emptyCard {
+  cursor: default;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image Container */
+.imageContainer {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-secondary);
+}
+
+/* Image */
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Image Fallback */
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-secondary);
+}
+
+/* Content - Title and Subtitle Below Image */
+.content {
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2) 0;
+}
+
+/* Title */
+.title {
+  font-size: var(--font-text-md-size);
+  line-height: var(--font-text-md-line-height);
+  font-weight: var(--font-text-md-weight);
+  letter-spacing: var(--font-text-md-tracking);
+  color: var(--color-text);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Subtitle - Photo Count */
+.subtitle {
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  font-weight: var(--font-text-sm-weight);
+  letter-spacing: var(--font-text-sm-tracking);
+  color: var(--color-text-secondary);
+  margin-top: calc(var(--spacing) * 0.5);
+}
+
+/* Loading State Skeletons */
+.skeletonImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-2xl);
+}
+
+.skeletonTitle {
+  margin-bottom: var(--spacing);
+}
+
+.skeletonSubtitle {
+  margin-top: calc(var(--spacing) * 0.5);
+}
+
+/* Error State Container */
+.errorContainer {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing) * 4);
+  background: var(--color-surface-secondary);
+  border-radius: var(--radius-2xl);
+}
+
+/* Empty State Container */
+.emptyContainer {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing) * 4);
+  background: var(--color-surface-secondary);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: var(--font-text-md-size);
+  line-height: var(--font-text-md-line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--font-text-md-tracking);
+  color: var(--color-text);
+  margin-bottom: var(--spacing);
+}
+
+.emptyMessage {
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  font-weight: var(--font-text-sm-weight);
+  letter-spacing: var(--font-text-sm-tracking);
+  color: var(--color-text-secondary);
+}
+
+/* Badge */
+.badge {
+  position: absolute;
+  z-index: 1;
+  margin: calc(var(--spacing) * 2);
+}
+
+.badgeTopLeft {
+  top: 0;
+  left: 0;
+}
+
+.badgeTopRight {
+  top: 0;
+  right: 0;
+}
+
+/* Multi-line Text Support */
+.titleLines2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.titleLines3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.subtitleLines2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.subtitleLines3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+
+/* Visually Hidden for Screen Readers */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+

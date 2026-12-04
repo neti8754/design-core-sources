@@ -1,0 +1,17 @@
+{
+  "title": "Blocks",
+  "pages": [
+    "index",
+    "form",
+    "payment",
+    "list",
+    "selection",
+    "status",
+    "miscellaneous",
+    "blogging",
+    "messaging",
+    "social",
+    "map",
+    "events"
+  ]
+}

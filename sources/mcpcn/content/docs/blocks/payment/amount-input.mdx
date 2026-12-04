@@ -1,0 +1,182 @@
+---
+title: "Amount Input"
+description: "Amount input with increment/decrement buttons and preset values."
+base: base
+component: true
+---
+
+<ComponentPreview name="amount-input" src="examples/amount-input-demo.tsx" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @mcpcn/amount-input
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the component dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the component into your project.</Step>
+
+<ComponentSource name="amount-input" title="components/ui/amount-input.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  AmountInput,
+  AmountInputActions,
+  AmountInputControls,
+  AmountInputDisplay,
+  AmountInputPresets,
+} from "@/components/ui/amount-input";
+```
+
+```tsx
+<AmountInput>
+  <AmountInputDisplay />
+  <AmountInputControls>
+    <AmountInputPresets />
+    <AmountInputActions />
+  </AmountInputControls>
+</AmountInput>
+```
+
+## Composition
+
+Use the following composition to build an `AmountInput`:
+
+```text
+AmountInput
+├── AmountInputActions
+├── AmountInputControls
+├── AmountInputDisplay
+└── AmountInputPresets
+```
+
+## OpenUI Integration
+
+Install the OpenUI React packages.
+
+```bash
+pnpm add @openuidev/react-lang zod
+```
+
+Add `AmountInput` to a component library and map it to the installed component.
+
+```tsx showLineNumbers
+import { createLibrary, defineComponent } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+import {
+  AmountInput,
+  AmountInputActions,
+  AmountInputControls,
+  AmountInputDisplay,
+  AmountInputPresets,
+} from "@/components/ui/amount-input";
+
+const OpenUIAmountInput = defineComponent({
+  name: "AmountInput",
+  description:
+    "Amount input with increment/decrement buttons and preset values.",
+  props: z.object({}),
+  component: () => (
+    <AmountInput>
+      <AmountInputDisplay />
+      <AmountInputControls>
+        <AmountInputPresets />
+        <AmountInputActions />
+      </AmountInputControls>
+    </AmountInput>
+  ),
+});
+
+export const amount_inputLibrary = createLibrary({
+  root: "AmountInput",
+  components: [OpenUIAmountInput],
+});
+```
+
+For richer generated compositions, define the child primitives separately and connect them with `.ref` fields. See [Defining Components](https://www.openui.com/docs/openui-lang/defining-components) in the OpenUI documentation.
+
+## json-render Integration
+
+Install the json-render React packages.
+
+```bash
+pnpm add @json-render/core @json-render/react zod
+```
+
+Add `AmountInput` to a component catalog and map it to the installed component.
+
+```tsx
+import { defineCatalog } from "@json-render/core";
+import { defineRegistry } from "@json-render/react";
+import { schema } from "@json-render/react/schema";
+import { z } from "zod";
+
+import {
+  AmountInput,
+  AmountInputActions,
+  AmountInputControls,
+  AmountInputDisplay,
+  AmountInputPresets,
+} from "@/components/ui/amount-input";
+
+export const catalog = defineCatalog(schema, {
+  components: {
+    AmountInput: {
+      props: z.object({}),
+      description:
+        "Amount input with increment/decrement buttons and preset values.",
+    },
+  },
+});
+
+export const { registry } = defineRegistry(catalog, {
+  components: {
+    AmountInput: () => (
+      <AmountInput>
+        <AmountInputDisplay />
+        <AmountInputControls>
+          <AmountInputPresets />
+          <AmountInputActions />
+        </AmountInputControls>
+      </AmountInput>
+    ),
+  },
+});
+```
+
+Use `catalog.prompt()` to constrain model output, then render the generated spec with the json-render React `Renderer`. See the [json-render Quick Start](https://json-render.dev/docs/quick-start) for the provider and streaming setup.
+
+## API Reference
+
+See the [Base UI](https://base-ui.com/react/overview/quick-start) documentation for more information.

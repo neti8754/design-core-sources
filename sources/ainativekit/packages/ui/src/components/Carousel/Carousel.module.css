@@ -1,0 +1,175 @@
+/* Carousel Container */
+.carouselContainer {
+  position: relative;
+  width: 100%;
+}
+
+/* Phase 1: Error Container */
+.errorContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: calc(var(--spacing) * 8);
+}
+
+/* Phase 1: Empty Container */
+.emptyContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: calc(var(--spacing) * 8);
+}
+
+.emptyContent {
+  text-align: center;
+  max-width: 400px;
+}
+
+.emptyTitle {
+  font-size: var(--font-text-lg-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: calc(var(--spacing) * 2);
+}
+
+.emptyMessage {
+  font-size: var(--font-text-md-size);
+  color: var(--color-text-secondary);
+}
+
+/* Embla Viewport */
+.emblaViewport {
+  position: relative;
+  overflow: hidden;
+  padding: var(--carousel-viewport-padding, 0) 0;
+}
+
+/* Embla Container (flex container for slides) */
+.emblaContainer {
+  display: flex;
+  align-items: stretch;
+  gap: var(--carousel-gap, 0);
+  padding-left: var(--carousel-start-inset, 0);
+}
+
+.emblaContainerFlushStart {
+  --carousel-start-inset: 0;
+}
+
+/* Embla Slide */
+.emblaSlide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* Edge Gradients */
+.edgeGradient {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  z-index: 5;
+  transition: opacity 0.2s ease;
+}
+
+.edgeGradientLeft {
+  left: 0;
+}
+
+.edgeGradientLeft::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-text) 30%, transparent),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    white 30%,
+    white 70%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, white 30%, white 70%, transparent 100%);
+}
+
+.edgeGradientRight {
+  right: 0;
+}
+
+.edgeGradientRight::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--color-text) 30%, transparent),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    white 30%,
+    white 70%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, white 30%, white 70%, transparent 100%);
+}
+
+/* Dark mode edge gradients */
+:global([data-theme='dark']) .edgeGradientLeft::before {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-text-inverse) 30%, transparent),
+    transparent
+  );
+}
+
+:global([data-theme='dark']) .edgeGradientRight::before {
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--color-text-inverse) 30%, transparent),
+    transparent
+  );
+}
+
+/* Navigation Buttons */
+.navButton {
+  position: absolute;
+  top: 30%;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  background-color: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-100);
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.navButton:hover {
+  background-color: var(--color-surface-secondary);
+}
+
+.navButton:active {
+  background-color: var(--color-surface-tertiary);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.navButtonPrev {
+  left: calc(var(--spacing) * 2);
+}
+
+.navButtonNext {
+  right: calc(var(--spacing) * 2);
+}

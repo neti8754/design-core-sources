@@ -1,0 +1,8 @@
+/* Overlay - Generic overlay component for images/media */
+.overlay {
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  pointer-events: auto;
+  box-sizing: border-box;
+}

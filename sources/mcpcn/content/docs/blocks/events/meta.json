@@ -1,0 +1,11 @@
+{
+  "title": "Events",
+  "pages": [
+    "index",
+    "event-card",
+    "event-list",
+    "event-detail",
+    "ticket-tier-select",
+    "event-confirmation"
+  ]
+}

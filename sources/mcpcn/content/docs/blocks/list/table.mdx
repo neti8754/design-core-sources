@@ -1,0 +1,201 @@
+---
+title: "Table"
+description: "Data table with optional single or multi-select modes for chat interfaces."
+base: base
+component: true
+---
+
+<ComponentPreview name="table" src="examples/table-demo.tsx" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @mcpcn/table
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the component dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the component into your project.</Step>
+
+<ComponentSource name="table" title="components/ui/table.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableContent,
+  TableFooter,
+  TableGrid,
+  TableHeader,
+} from "@/components/ui/table";
+```
+
+```tsx
+<Table>
+  <TableContent>
+    <TableHeader />
+    <TableGrid />
+    <TableFooter />
+  </TableContent>
+</Table>
+```
+
+## Composition
+
+Use the following composition to build an `Table`:
+
+```text
+Table
+├── TableActions
+├── TableContent
+├── TableFooter
+├── TableGrid
+└── TableHeader
+```
+
+## Examples
+
+### Single Select
+
+<ComponentPreview
+  name="table-single-select"
+  src="examples/table-single-select-demo.tsx"
+  showCode
+/>
+
+### Multi Select
+
+<ComponentPreview
+  name="table-multi-select"
+  src="examples/table-multi-select-demo.tsx"
+  showCode
+/>
+
+## OpenUI Integration
+
+Install the OpenUI React packages.
+
+```bash
+pnpm add @openuidev/react-lang zod
+```
+
+Add `Table` to a component library and map it to the installed component.
+
+```tsx showLineNumbers
+import { createLibrary, defineComponent } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+import {
+  Table,
+  TableContent,
+  TableFooter,
+  TableGrid,
+  TableHeader,
+} from "@/components/ui/table";
+
+const OpenUITable = defineComponent({
+  name: "Table",
+  description:
+    "Data table with optional single or multi-select modes for chat interfaces.",
+  props: z.object({}),
+  component: () => (
+    <Table>
+      <TableContent>
+        <TableHeader />
+        <TableGrid />
+        <TableFooter />
+      </TableContent>
+    </Table>
+  ),
+});
+
+export const tableLibrary = createLibrary({
+  root: "Table",
+  components: [OpenUITable],
+});
+```
+
+For richer generated compositions, define the child primitives separately and connect them with `.ref` fields. See [Defining Components](https://www.openui.com/docs/openui-lang/defining-components) in the OpenUI documentation.
+
+## json-render Integration
+
+Install the json-render React packages.
+
+```bash
+pnpm add @json-render/core @json-render/react zod
+```
+
+Add `Table` to a component catalog and map it to the installed component.
+
+```tsx
+import { defineCatalog } from "@json-render/core";
+import { defineRegistry } from "@json-render/react";
+import { schema } from "@json-render/react/schema";
+import { z } from "zod";
+
+import {
+  Table,
+  TableContent,
+  TableFooter,
+  TableGrid,
+  TableHeader,
+} from "@/components/ui/table";
+
+export const catalog = defineCatalog(schema, {
+  components: {
+    Table: {
+      props: z.object({}),
+      description:
+        "Data table with optional single or multi-select modes for chat interfaces.",
+    },
+  },
+});
+
+export const { registry } = defineRegistry(catalog, {
+  components: {
+    Table: () => (
+      <Table>
+        <TableContent>
+          <TableHeader />
+          <TableGrid />
+          <TableFooter />
+        </TableContent>
+      </Table>
+    ),
+  },
+});
+```
+
+Use `catalog.prompt()` to constrain model output, then render the generated spec with the json-render React `Renderer`. See the [json-render Quick Start](https://json-render.dev/docs/quick-start) for the provider and streaming setup.
+
+## API Reference
+
+See the [Base UI](https://base-ui.com/react/overview/quick-start) documentation for more information.

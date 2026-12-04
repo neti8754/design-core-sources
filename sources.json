@@ -1,0 +1,32 @@
+[
+  {
+    "id": "openai",
+    "classification": "מקור רשמי של OpenAI",
+    "repo": "https://github.com/openai/apps-sdk-ui",
+    "version": "v0.2.2",
+    "commit": "5a30ccba75283dd826ee99dfc506d87fde420a9f",
+    "license": "MIT",
+    "archive_sha256": "0357429de7bd616746592c486eb509953143f962b6c0311479c071e195da0985",
+    "license_path": "sources/openai/LICENSE"
+  },
+  {
+    "id": "ainativekit",
+    "classification": "הרחבה 1: AINativeKit",
+    "repo": "https://github.com/AINativeKit/chatgpt-apps-sdk-ui",
+    "version": "v1.0.0",
+    "commit": "b2b4b11662f1dc64944e445567e11105d396ac89",
+    "license": "MIT",
+    "archive_sha256": "aec83b2380e8808785f9872a620ff666016cf0fb91e8c31bce938f827f218c1f",
+    "license_path": "sources/ainativekit/LICENSE"
+  },
+  {
+    "id": "mcpcn",
+    "classification": "הרחבה 2: mcpcn (רכיבים עצמאיים, עם ערכת עיצוב תואמת)",
+    "repo": "https://github.com/shadcn-labs/mcpcn",
+    "version": "snapshot",
+    "commit": "23b19c417eb7e98cb18417c4735b1292e64f5df3",
+    "license": "MIT",
+    "archive_sha256": "4f532b8d821d62529b37aaefd7da4e641777cc2bcf94c99c95fbbf337240ba98",
+    "license_path": "sources/mcpcn/LICENSE"
+  }
+]

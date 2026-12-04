@@ -1,0 +1,4 @@
+{
+  "title": "Form",
+  "pages": ["index", "contact-form", "date-time-picker", "issue-report-form"]
+}

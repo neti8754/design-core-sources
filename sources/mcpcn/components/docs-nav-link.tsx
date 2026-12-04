@@ -1,0 +1,73 @@
+"use client";
+
+import Link from "next/link";
+
+import type { ArrowLeftIconHandle } from "@/components/animated-icons/arrow-left";
+import { ArrowLeftIcon } from "@/components/animated-icons/arrow-left";
+import type { ArrowRightIconHandle } from "@/components/animated-icons/arrow-right";
+import { ArrowRightIcon } from "@/components/animated-icons/arrow-right";
+import { Button } from "@/components/ui/button";
+import { Kbd } from "@/components/ui/kbd";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { useIconAnimation } from "@/hooks/use-icon-animation";
+import { cn } from "@/lib/utils";
+
+export const DocsNavLink = ({
+  href,
+  children,
+  className,
+  tooltip,
+  transitionTypes,
+  size = "icon",
+  ...props
+}: React.ComponentProps<typeof Button> & {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  tooltip?: { title: string; icon: React.ReactNode };
+  transitionTypes?: string[];
+}) => {
+  const { iconRef, onMouseEnter, onMouseLeave } = useIconAnimation<
+    ArrowLeftIconHandle | ArrowRightIconHandle
+  >();
+
+  const link = (
+    <Button
+      variant="secondary"
+      size={size}
+      className={cn("shadow-none", className)}
+      sound="click"
+      nativeButton={false}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      render={<Link href={href} transitionTypes={transitionTypes} />}
+      {...props}
+    >
+      {transitionTypes?.includes("nav-back") && <ArrowLeftIcon ref={iconRef} />}
+      {children}
+      {transitionTypes?.includes("nav-forward") && (
+        <ArrowRightIcon ref={iconRef} />
+      )}
+    </Button>
+  );
+
+  if (tooltip) {
+    return (
+      <Tooltip>
+        <TooltipTrigger render={link} />
+        <TooltipContent className="pr-2 pl-3">
+          <div className="flex items-center gap-3">
+            {tooltip.title}
+            {tooltip.icon && <Kbd>{tooltip.icon}</Kbd>}
+          </div>
+        </TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return link;
+};

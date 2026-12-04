@@ -1,0 +1,164 @@
+---
+title: "Chat Conversation"
+description: "Full chat conversation component with multiple message types."
+base: base
+component: true
+---
+
+<ComponentPreview
+  name="chat-conversation"
+  src="examples/chat-conversation-demo.tsx"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @mcpcn/chat-conversation
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the component dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the component into your project.</Step>
+
+<ComponentSource
+  name="chat-conversation"
+  title="components/ui/chat-conversation.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  ChatConversation,
+  ChatConversationMessages,
+} from "@/components/ui/chat-conversation";
+```
+
+```tsx
+<ChatConversation>
+  <ChatConversationMessages />
+</ChatConversation>
+```
+
+## Composition
+
+Use the following composition to build an `ChatConversation`:
+
+```text
+ChatConversation
+├── ChatConversationMessage
+└── ChatConversationMessages
+```
+
+## OpenUI Integration
+
+Install the OpenUI React packages.
+
+```bash
+pnpm add @openuidev/react-lang zod
+```
+
+Add `ChatConversation` to a component library and map it to the installed component.
+
+```tsx showLineNumbers
+import { createLibrary, defineComponent } from "@openuidev/react-lang";
+import { z } from "zod/v4";
+
+import {
+  ChatConversation,
+  ChatConversationMessages,
+} from "@/components/ui/chat-conversation";
+
+const OpenUIChatConversation = defineComponent({
+  name: "ChatConversation",
+  description: "Full chat conversation component with multiple message types.",
+  props: z.object({}),
+  component: () => (
+    <ChatConversation>
+      <ChatConversationMessages />
+    </ChatConversation>
+  ),
+});
+
+export const chat_conversationLibrary = createLibrary({
+  root: "ChatConversation",
+  components: [OpenUIChatConversation],
+});
+```
+
+For richer generated compositions, define the child primitives separately and connect them with `.ref` fields. See [Defining Components](https://www.openui.com/docs/openui-lang/defining-components) in the OpenUI documentation.
+
+## json-render Integration
+
+Install the json-render React packages.
+
+```bash
+pnpm add @json-render/core @json-render/react zod
+```
+
+Add `ChatConversation` to a component catalog and map it to the installed component.
+
+```tsx
+import { defineCatalog } from "@json-render/core";
+import { defineRegistry } from "@json-render/react";
+import { schema } from "@json-render/react/schema";
+import { z } from "zod";
+
+import {
+  ChatConversation,
+  ChatConversationMessages,
+} from "@/components/ui/chat-conversation";
+
+export const catalog = defineCatalog(schema, {
+  components: {
+    ChatConversation: {
+      props: z.object({}),
+      description:
+        "Full chat conversation component with multiple message types.",
+    },
+  },
+});
+
+export const { registry } = defineRegistry(catalog, {
+  components: {
+    ChatConversation: () => (
+      <ChatConversation>
+        <ChatConversationMessages />
+      </ChatConversation>
+    ),
+  },
+});
+```
+
+Use `catalog.prompt()` to constrain model output, then render the generated spec with the json-render React `Renderer`. See the [json-render Quick Start](https://json-render.dev/docs/quick-start) for the provider and streaming setup.
+
+## API Reference
+
+See the [Base UI](https://base-ui.com/react/overview/quick-start) documentation for more information.
