@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "designCoreVersion": "1.0.0",
+  "sourceTreeSha": "3db08a2ad51e353e0c2bcd79c508da489d70f85a",
+  "status": "static-evidence-extracted-runtime-not-tested",
+  "counts": {"specifications":104,"sourceChecks":3954,"componentSignatures":617,"cssRules":1225,"examples":425,"testTitles":493,"icons":745},
+  "bySource": {"ainativekit":13,"mcpcn":62,"openai":29},
+  "validation": ["Every index entry resolves to a distinct parseable JSON specification with matching ID and pinned source tree.","All recorded sourceEvidence SHA-256 values were recomputed and matched.","All source references with line numbers resolved to existing files and valid lines.","Every specification has evidence-linked required checks.","No source build, test run, or production validation was performed."],
+  "usage": "Locate by index.json. Read relevant sections only; for large specification JSON, select keys rather than loading the whole file. Source code and current applicable work-repository corrections remain authoritative.",
+  "scope": "Original snapshot-derived contracts only; do not store mutable fixes, target implementations, mock data, or application-specific requirements here."
+}
